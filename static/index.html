@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F5-TTS Web Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">F5</span><span>F5-TTS <small>WEB STUDIO</small></span></a>
+      <div class="status"><i id="statusDot"></i><span id="statusText">Checking engine…</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">LOCAL TEXT-TO-SPEECH WORKSPACE</div>
+        <h1>Give your words<br><span>a voice.</span></h1>
+        <p>Generate speech with F5-TTS using a voice reference you own or are authorized to use.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-head">
+          <div><span class="step">01</span><div><h2>Voice reference</h2><p>Upload a clear, short audio sample.</p></div></div>
+          <span class="format">WAV · MP3 · FLAC · M4A · OGG</span>
+        </div>
+        <label class="upload" for="audioFile" id="dropZone">
+          <input id="audioFile" type="file" accept=".wav,.mp3,.flac,.m4a,.ogg,audio/*">
+          <span class="upload-icon">↑</span>
+          <strong id="fileName">Choose an audio file</strong>
+          <small id="fileHint">or drop it here · max 20 MB</small>
+        </label>
+        <label class="field-label" for="referenceText">What is said in the reference? <em>Optional</em></label>
+        <textarea id="referenceText" rows="2" placeholder="Type the exact words spoken in your audio sample…"></textarea>
+
+        <div class="section-head second">
+          <div><span class="step">02</span><div><h2>Your script</h2><p>Enter the text you want F5-TTS to speak.</p></div></div>
+          <span class="counter" id="counter">0 / 5,000</span>
+        </div>
+        <textarea id="generatedText" class="script" rows="6" maxlength="5000" placeholder="Type or paste your script here…"></textarea>
+
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>I confirm this is my voice or I have permission from the voice owner to use this audio. I will not use generated speech to deceive, impersonate, or mislead others.</span>
+        </label>
+
+        <button id="generateBtn" class="generate" disabled><span>Generate speech</span><b>↗</b></button>
+        <p class="notice">Your files are processed locally by this server. Do not upload private recordings without permission.</p>
+
+        <section id="result" class="result hidden">
+          <div class="result-title"><div><span class="step">03</span><h2>Your audio</h2></div><span class="success">READY</span></div>
+          <audio id="audioPlayer" controls></audio>
+          <a id="downloadLink" class="download" download="f5tts-output.wav">Download WAV <span>↓</span></a>
+          <p id="demoNote" class="demo-note hidden">Demo mode: this is a silent test audio file, not generated speech. Connect F5-TTS for real output.</p>
+        </section>
+        <div id="error" class="error hidden"></div>
+      </section>
+    </main>
+    <footer><span>F5-TTS WEB STUDIO</span><span>LOCAL-FIRST · CONSENT-BASED</span></footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
