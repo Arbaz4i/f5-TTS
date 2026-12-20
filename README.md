@@ -1,96 +1,153 @@
+
 # F5-TTS Web Studio
 
-A local-first web interface for F5-TTS voice generation. The app provides an audio-reference upload, optional reference transcript, text input, generation status, audio preview, and WAV download.
+A modern, local-first web interface for [F5-TTS](https://github.com/SWivid/F5-TTS), designed to make AI-powered speech generation easier through a clean and responsive interface.
 
-**Use only your own voice or a voice you have explicit permission to use. Do not use generated audio to impersonate or deceive people.**
+Upload a voice reference, enter your script, generate speech, listen to the result, and download your audio.
 
-## 1. Requirements
+## Features
+
+- Modern dark-themed web interface
+- Upload voice reference audio
+- Supported formats: WAV, MP3, FLAC, M4A and OGG
+- Optional reference transcript
+- Text-to-speech generation using F5-TTS
+- Audio preview with built-in player
+- Download generated WAV files
+- Responsive desktop and mobile layout
+- Local-first processing
+- Demo mode for interface testing
+
+## Tech Stack
+
+- Python
+- FastAPI
+- HTML5
+- CSS3
+- JavaScript
+- F5-TTS
+
+## Requirements
 
 - Python 3.10 or 3.11
-- F5-TTS installed in a Python environment
-- A compatible PyTorch setup (CPU/GPU support depends on your F5-TTS installation)
-- FFmpeg may be required by your F5-TTS audio stack
+- F5-TTS installed separately
+- Compatible PyTorch environment
+- FFmpeg if required by your F5-TTS installation
 
-This ZIP contains the web interface and API wrapper, not the F5-TTS model weights. Model files are large and are managed by the F5-TTS installation.
+## Installation
 
-## 2. Install F5-TTS
-
-Follow the official installation instructions for your operating system and hardware:
-
-- https://github.com/SWivid/F5-TTS
-
-Make sure `f5-tts_infer-cli` works in the same terminal/environment where you will start this web app. The official CLI inference pattern is:
+### 1. Clone the repository
 
 ```bash
-f5-tts_infer-cli --model F5TTS_v1_Base \
-  --ref_audio "reference.wav" \
-  --ref_text "Words spoken in the reference audio." \
-  --gen_text "Text to generate."
+git clone https://github.com/Arbaz4i/f5tts-web-studio.git
+cd f5tts-web-studio
 ```
 
-If the command is not on PATH, set `F5_TTS_COMMAND` to its full executable path.
+### 2. Create a virtual environment
 
-## 3. Start the web app
+Windows:
 
-### Windows
-
-1. Open the terminal in this folder.
-2. Activate the Python environment where F5-TTS is installed.
-3. Run `run_windows.bat`, or run the commands below:
-
-```powershell
+```bash
 python -m venv .venv
 .venv\Scripts\activate
+```
+
+Linux/macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Install F5-TTS
+
+Follow the official installation instructions:
+
+https://github.com/SWivid/F5-TTS
+
+Make sure the `f5-tts_infer-cli` command is available in your active Python environment.
+
+### 5. Run the application
+
+```bash
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-If F5-TTS is installed in a separate environment, activate that environment before starting the app and install this project's requirements there.
+### 6. Open in your browser
 
-### Linux / macOS
-
-```bash
-chmod +x run_linux_mac.sh
-./run_linux_mac.sh
+```text
+http://127.0.0.1:8000
 ```
 
-Open **http://127.0.0.1:8000** in your browser.
+## Demo Mode
 
-## 4. Test the interface without model setup
+To test the interface without installing the F5-TTS model:
 
-For a UI-only test, activate your app environment and run:
+Windows PowerShell:
 
-**Windows PowerShell**
 ```powershell
 $env:DEMO_MODE="true"
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-**Linux / macOS**
+Linux/macOS:
+
 ```bash
 DEMO_MODE=true python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Demo mode returns a one-second silent WAV so you can test upload, validation, player, and download. It does not generate speech. Turn demo mode off for real F5-TTS inference.
+Demo mode generates a silent test WAV file. It does not generate actual speech.
 
-## 5. Configuration
+## Project Structure
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `F5_TTS_COMMAND` | `f5-tts_infer-cli` | CLI executable or full path |
-| `F5_TTS_MODEL` | `F5TTS_v1_Base` | F5-TTS model name |
-| `DEMO_MODE` | `false` | UI test mode; silent WAV only |
+```text
+f5tts-web-studio/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── run_windows.bat
+├── run_linux_mac.sh
+├── static/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+└── outputs/
+```
 
-The app binds to `127.0.0.1` by default, so it is not exposed to your local network. Do not expose it publicly without adding authentication, rate limits, HTTPS, and appropriate privacy controls.
+## Responsible Use
 
-## 6. Notes
+Only upload your own voice or audio you have explicit permission to use.
 
-- Reference audio upload limit: 20 MB.
-- Supported file extensions: WAV, MP3, FLAC, M4A, OGG.
-- Generated WAV files are stored in `outputs/`.
-- The app uses the official F5-TTS CLI documented in the upstream README.
-- For best results, use a clean, short reference recording and enter an accurate transcript when available.
+Do not use generated speech to impersonate, deceive, or mislead others.
+
+Avoid uploading private recordings without permission.
+
+## Credits
+
+**Publisher:** Arbaz4i
+
+**Developer / Author:** Arbaz
+
+**Project:** F5-TTS Web Studio
+
+**Base Technology:** F5-TTS
+
+**Official F5-TTS Repository:**
+https://github.com/SWivid/F5-TTS
 
 ## License
 
-This wrapper is provided as a starter project. F5-TTS is a separate upstream project; review its license and model terms before use or redistribution.
+This project is a web interface and integration wrapper for F5-TTS.
+
+Review the upstream F5-TTS license and model terms before using or redistributing the underlying technology.
+
+---
+
+Made with care by **Arbaz4i**.
